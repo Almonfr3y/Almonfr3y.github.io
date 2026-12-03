@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miguel Astori Almonfrey — Engenharia de Software</title>
+<meta name="description" content="Portfólio de Miguel Astori Almonfrey, estudante de Engenharia de Software na UVV: IA em sistemas, .NET, React e Linux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chuva:#e3eae6;      /* fundo: vidro com chuva */
+  --folha:#2f7a57;      /* verde da monstera */
+  --agua:#3a8fa0;       /* teal da borda ativa */
+  --tinta:#13251e;      /* texto */
+  --musgo:#56685f;      /* texto secundário */
+  --janela:#f7faf8;     /* fundo das janelas */
+  --gap:14px;
+  --raio:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{
+  background:var(--chuva);color:var(--tinta);
+  font:400 17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;
+  min-height:100vh;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--agua);outline-offset:3px;border-radius:4px}
+
+/* ---------- barra superior (estilo barra do Hyprland) ---------- */
+.barra{
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;gap:18px;
+  margin:var(--gap) var(--gap) 0;padding:8px 14px;
+  background:color-mix(in srgb,var(--janela) 82%,transparent);
+  backdrop-filter:blur(10px);
+  border:1px solid color-mix(in srgb,var(--tinta) 10%,transparent);
+  border-radius:999px;
+}
+.barra .eu{font:700 15px/1 "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.01em}
+.areas{display:flex;gap:6px;list-style:none;margin-left:auto}
+.areas a{
+  display:grid;place-items:center;min-width:34px;height:30px;padding:0 12px;
+  border-radius:999px;text-decoration:none;font-size:14px;color:var(--musgo);
+}
+.areas a:hover{background:color-mix(in srgb,var(--folha) 12%,transparent);color:var(--tinta)}
+.areas a[aria-current="true"]{background:var(--tinta);color:var(--janela)}
+
+/* ---------- janelas ---------- */
+main{padding:var(--gap);display:grid;gap:calc(var(--gap)*3)}
+.area{display:grid;gap:var(--gap)}
+.janela{
+  position:relative;background:var(--janela);
+  border-radius:var(--raio);padding:26px 28px;
+  border:2px solid color-mix(in srgb,var(--tinta) 9%,transparent);
+  transition:border-color .15s;
+}
+/* borda ativa em gradiente, como a janela focada no Hyprland */
+.janela:hover,.janela:focus-within{border-color:transparent;
+  background:linear-gradient(var(--janela),var(--janela)) padding-box,
+             linear-gradient(135deg,var(--folha),var(--agua)) border-box}
+.titulo-janela{font-size:13px;color:var(--musgo);margin-bottom:14px}
+
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin:4px 0 2px}
+
+/* ---------- área 1: início ---------- */
+#inicio{grid-template-columns:1.6fr 1fr;grid-template-rows:auto auto;min-height:calc(100vh - 90px)}
+.apresentacao{grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(28px,5vw,64px)}
+.apresentacao h1{font-size:clamp(46px,8.4vw,118px);font-weight:800;max-width:9ch;margin-bottom:28px}
+.apresentacao p{font-size:clamp(18px,1.6vw,21px);max-width:44ch;color:#24392f}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.botao{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;
+  font-weight:700;text-decoration:none;border:2px solid var(--tinta);
+}
+.botao.cheio{background:var(--tinta);color:var(--janela)}
+.botao:hover{background:var(--folha);border-color:var(--folha);color:#fff}
+
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+.ficha dt{color:var(--folha);font-weight:700}
+.ficha dd{color:var(--tinta)}
+.stack ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.stack li{padding:5px 12px;border-radius:999px;background:var(--chuva);font-size:15px}
+.stack h3{font-size:15px;font-family:inherit;font-weight:700;letter-spacing:0;margin:14px 0 8px;color:var(--musgo)}
+.stack h3:first-of-type{margin-top:0}
+
+/* ---------- área 2: projetos (layout master + stack) ---------- */
+.cabecalho-area{padding:0 6px}
+.cabecalho-area p{color:var(--musgo);max-width:60ch}
+#projetos .grade{display:grid;gap:var(--gap);grid-template-columns:repeat(6,1fr)}
+.projeto{display:flex;flex-direction:column;gap:10px;grid-column:span 2}
+.projeto.mestre{grid-column:span 4;grid-row:span 2;
+  background:var(--tinta);color:var(--janela);border-color:var(--tinta)}
+.projeto.mestre:hover,.projeto.mestre:focus-within{
+  background:linear-gradient(var(--tinta),var(--tinta)) padding-box,
+             linear-gradient(135deg,var(--folha),var(--agua)) border-box}
+.projeto.mestre .titulo-janela,.projeto.mestre .tec{color:#a9c4b8}
+.projeto.mestre h3{font-size:clamp(34px,4.4vw,58px)}
+.projeto.mestre p{font-size:19px;max-width:48ch}
+.projeto.largo{grid-column:span 3}
+.projeto h3{font-size:24px;font-weight:700}
+.projeto p{color:inherit;opacity:.9}
+.tec{font-size:14px;color:var(--musgo);margin-top:auto}
+.links{display:flex;gap:16px;font-weight:700;font-size:15px}
+.links a{text-underline-offset:3px}
+.links a:hover{color:var(--folha)}
+.projeto.mestre .links a:hover{color:#8fd3b2}
+
+/* ---------- área 3: outros ---------- */
+#outros .grade{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+#outros .janela{padding:20px 22px}
+#outros h3{font-size:20px;margin-bottom:4px}
+#outros p{font-size:15px;color:var(--musgo)}
+#outros a{text-decoration:none}
+#outros a:hover h3{text-decoration:underline;text-underline-offset:3px}
+
+footer{padding:30px var(--gap) 40px;text-align:center;color:var(--musgo);font-size:15px}
+
+/* ---------- abertura das janelas (único movimento automático) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .abre{animation:abrir .42s cubic-bezier(.2,.9,.25,1.1) backwards;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes abrir{from{opacity:0;transform:scale(.94)}}
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width:900px){
+  #inicio{grid-template-columns:1fr;min-height:0}
+  .apresentacao{grid-row:auto;min-height:70vh}
+  #projetos .grade{grid-template-columns:1fr 1fr}
+  .projeto,.projeto.largo{grid-column:span 1}
+  .projeto.mestre{grid-column:span 2;grid-row:auto}
+}
+@media (max-width:600px){
+  :root{--gap:10px}
+  .barra .eu{display:none}
+  .areas{margin:0 auto}
+  #projetos .grade{grid-template-columns:1fr}
+  .projeto,.projeto.largo,.projeto.mestre{grid-column:span 1}
+  .janela{padding:22px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="barra" aria-label="Seções">
+  <a class="eu" href="#inicio">almonfr3y</a>
+  <ul class="areas">
+    <li><a href="#inicio" aria-current="true">Início</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#outros">Outros</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="inicio" class="area" aria-label="Início">
+    <div class="janela apresentacao abre" style="--i:0">
+      <h1>Miguel Astori Almonfrey</h1>
+      <p>Estudo Engenharia de Software na UVV e gosto de levar inteligência artificial para dentro de sistemas de verdade: apps desktop em .NET, painéis web em React e um assistente pessoal que roda na própria máquina.</p>
+      <div class="acoes">
+        <a class="botao cheio" href="#projetos">Ver projetos</a>
+        <a class="botao" href="https://github.com/Almonfr3y">GitHub</a>
+      </div>
+    </div>
+
+    <div class="janela ficha abre" style="--i:1">
+      <p class="titulo-janela">sobre</p>
+      <dl>
+        <dt>Curso</dt><dd>Engenharia de Software, UVV</dd>
+        <dt>TCC</dt><dd>Zane OS, um assistente de IA integrado ao Linux</dd>
+        <dt>Uso</dt><dd>CachyOS com Hyprland</dd>
+        <dt>Busco</dt><dd>Estágio em desenvolvimento</dd>
+      </dl>
+    </div>
+
+    <div class="janela stack abre" style="--i:2">
+      <p class="titulo-janela">ferramentas</p>
+      <h3>Linguagens</h3>
+      <ul><li>C#</li><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Rust</li><li>C</li></ul>
+      <h3>Frameworks e dados</h3>
+      <ul><li>.NET e WPF</li><li>React</li><li>Next.js</li><li>EF Core</li><li>Prisma</li><li>PostgreSQL</li><li>MySQL</li></ul>
+      <h3>Testes e IA</h3>
+      <ul><li>xUnit</li><li>Jest</li><li>Playwright</li><li>Microsoft.Extensions.AI</li><li>API do Claude</li></ul>
+    </div>
+  </section>
+
+  <section id="projetos" class="area" aria-labelledby="t-projetos">
+    <div class="cabecalho-area">
+      <h2 id="t-projetos">Projetos</h2>
+      <p>O que eu construí na faculdade, em processos seletivos e por conta própria. Todos com código aberto no GitHub.</p>
+    </div>
+    <div class="grade">
+      <article class="janela projeto mestre">
+        <p class="titulo-janela">projeto principal</p>
+        <h3>Zane</h3>
+        <p>Um agente de IA pessoal que roda no computador do usuário. Ele resolve sozinho o que consegue, guarda o que aprende numa memória local e só chama o Claude quando realmente precisa. A versão 2.0, reescrita em Rust como serviço do sistema, é a base do meu TCC.</p>
+        <p class="tec">Python, Electron, SQLite e ChromaDB; a versão 2.0 é em Rust</p>
+        <div class="links">
+          <a href="https://github.com/Almonfr3y/Zane">Código do Zane</a>
+          <a href="https://github.com/Almonfr3y/Zane_2.0">Código do Zane 2.0</a>
+        </div>
+      </article>
+
+      <article class="janela projeto">
+        <h3>IA em apps desktop .NET</h3>
+        <p>App de atendimento de uma loja fictícia que mostra quatro jeitos de colocar IA num sistema desktop, incluindo chat com streaming e tool calling.</p>
+        <p class="tec">C#, WPF, .NET 10, Microsoft.Extensions.AI</p>
+        <div class="links"><a href="https://github.com/Almonfr3y/IA-Desktop-DotNet">Código</a></div>
+      </article>
+
+      <article class="janela projeto">
+        <h3>Painel de Clientes</h3>
+        <p>Consulta de clientes, contas e agências com busca, filtros e paginação guardados na URL. Feito para o processo seletivo de estágio do Banestes.</p>
+        <p class="tec">React, TypeScript, Vite</p>
+        <div class="links">
+          <a href="https://processo-seletivo-banestes.vercel.app">Abrir</a>
+          <a href="https://github.com/Almonfr3y/processo-seletivo-banestes">Código</a>
+        </div>
+      </article>
+
+      <article class="janela projeto largo">
+        <h3>Loja de peças de computador</h3>
+        <p>A mesma loja em duas versões: um sistema desktop em arquitetura MVC e uma API REST com autenticação JWT, estoque, vendas e compras.</p>
+        <p class="tec">C#, Windows Forms, EF Core, MySQL; Next.js, Prisma, PostgreSQL</p>
+        <div class="links">
+          <a href="https://github.com/Almonfr3y/Projeto_POOII">Versão desktop</a>
+          <a href="https://github.com/Almonfr3y/fullstack-aulas-nextjs">Versão web</a>
+        </div>
+      </article>
+
+      <article class="janela projeto largo">
+        <h3>Testes de software</h3>
+        <p>Testes de unidade de uma calculadora com relatório de cobertura e 35 casos de teste ponta a ponta de uma loja online, rodando no Firefox e no Chromium.</p>
+        <p class="tec">Jest, Playwright</p>
+        <div class="links"><a href="https://github.com/Almonfr3y/teste-de-software-uvv">Código</a></div>
+      </article>
+
+      <article class="janela projeto largo">
+        <h3>Meu desktop</h3>
+        <p>A configuração do meu Linux: Hyprland escrito em Lua, em que a barra, o terminal, as bordas das janelas e até a tela de login mudam de cor junto com o wallpaper. Este site usa a mesma ideia.</p>
+        <p class="tec">Lua, Shell, Hyprland</p>
+        <div class="links"><a href="https://github.com/Almonfr3y/dotfiles">Código</a></div>
+      </article>
+
+      <article class="janela projeto largo">
+        <h3>Estruturas de dados em C</h3>
+        <p>Fila encadeada, fila circular e tabelas hash com endereçamento aberto e encadeamento, cada uma com um programa que demonstra as operações.</p>
+        <p class="tec">C</p>
+        <div class="links"><a href="https://github.com/Almonfr3y/estruturas-de-dados-c">Código</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="outros" class="area" aria-labelledby="t-outros">
+    <div class="cabecalho-area">
+      <h2 id="t-outros">Outros</h2>
+      <p>Páginas menores que dá para abrir direto no navegador.</p>
+    </div>
+    <div class="grade">
+      <a class="janela" href="https://almonfr3y.github.io/Miguello/"><h3>Fluxo</h3><p>Quadros Kanban que ficam salvos no navegador.</p></a>
+      <a class="janela" href="https://almonfr3y.github.io/gemini-chat/"><h3>Gemini Chat</h3><p>Chat com o Gemini usando a sua própria chave de API.</p></a>
+      <a class="janela" href="https://github.com/Almonfr3y/hexforge"><h3>Hexforge</h3><p>Builds, runas e itens por campeão de League of Legends.</p></a>
+      <a class="janela" href="https://github.com/Almonfr3y/tema-frutiger-aero"><h3>Tema Frutiger Aero</h3><p>O visual do Windows 7 levado para o KDE Plasma.</p></a>
+      <a class="janela" href="https://almonfr3y.github.io/Projeto_CONWEB/"><h3>Flamengo 2025</h3><p>Site sobre o título da Libertadores, feito em Construção de Software para Web.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer>Feito por Miguel Astori Almonfrey. O código deste site está em <a href="https://github.com/Almonfr3y/Almonfr3y.github.io">github.com/Almonfr3y/Almonfr3y.github.io</a>.</footer>
+
+<script>
+// marca na barra a área visível, como o indicador de workspace do Hyprland
+const links=[...document.querySelectorAll('.areas a')];
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){
+    links.forEach(a=>a.setAttribute('aria-current', a.hash==='#'+e.target.id ? 'true':'false'));
+  }});
+},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main > section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
